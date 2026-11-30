@@ -4,6 +4,13 @@ All notable changes to this repository are listed here. The format follows [Keep
 
 The MCP server itself runs on SociaHive's side and changes without a release here. This file covers the manifests, the skill and the setup docs in this repository.
 
+## [1.1.15] - 2026-11-30
+
+### Added
+
+- Tool catalog: `get_flows` reads up to 20 automations in one call, `bulk_activate_flows` turns on up to 50 with one confirmation, and `bulk_publish_flow_changes` puts the unpublished changes of up to 50 live automations live (a preview and `rev` per flow, then `expectedRevs`). Each takes `flowIds` or a `filter` and returns a result per flow.
+- Rate limits: a refused call does not count, and each bulk call counts once.
+
 ## [1.1.14] - 2026-11-29
 
 ### Changed
