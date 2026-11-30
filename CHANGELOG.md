@@ -4,6 +4,13 @@ All notable changes to this repository are listed here. The format follows [Keep
 
 The MCP server itself runs on SociaHive's side and changes without a release here. This file covers the manifests, the skill and the setup docs in this repository.
 
+## [1.1.16] - 2026-11-30
+
+### Added
+
+- Tool catalog: `detach_post_automation` (take the automation off a scheduled post) and `retry_failed_post_platforms` (send again only the platforms that failed on a post). Both ask for confirmation.
+- Facebook: a `facebook` post goes to the connected Page; personal profiles cannot be posted to.
+
 ## [1.1.15] - 2026-11-30
 
 ### Added
