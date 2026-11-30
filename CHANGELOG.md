@@ -4,6 +4,12 @@ All notable changes to this repository are listed here. The format follows [Keep
 
 The MCP server itself runs on SociaHive's side and changes without a release here. This file covers the manifests, the skill and the setup docs in this repository.
 
+## [1.1.14] - 2026-11-29
+
+### Changed
+
+- Tool catalog: `list_published_media` is Instagram only; posts on YouTube, TikTok and other platforms are in `list_scheduled_posts`. `list_scheduled_posts` returns 20 posts per page unless `limit` is set. `list_account_destinations` returns an empty list for a platform without destinations, such as YouTube.
+
 ## [1.1.13] - 2026-11-25
 
 ### Changed
