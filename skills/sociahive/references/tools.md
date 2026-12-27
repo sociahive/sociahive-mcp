@@ -49,6 +49,7 @@ Tool groups: `core`, `flows-advanced`, `scheduler-advanced`, `media`, `analytics
 | `publish_post_now` | Publish immediately. Irreversible. | `postId` or `postName` | posts:write | yes |
 | `publish` | Same outcome as `publish_post_now`; prefer that one. | `postId`, `platforms` | posts:write | yes |
 | `retry_failed_post_platforms` | Send again only the platforms that failed on a failed or partially published post; platforms where it was published stay as they are. Asks for confirmation (the token two-step). | `postId` or `postName`, `platforms` | posts:write | yes |
+| `set_youtube_thumbnail` | Set a new custom thumbnail on the YouTube video or Short a post already published. Refused while YouTube is still processing the video, and for a post that is not live yet (use `yt_thumbnail_url` on the post). Up to 20 changes a day. | `postId` or `postName`, `thumbnailUrl` (https image URL) | posts:write | no |
 | `list_scheduled_posts` | Drafts, scheduled, published, failed. 20 per page unless `limit` (up to 100); the next page with `cursor`. | `status` (`draft`, `scheduled`, `published`, `failed`, `all`), `platform`, `limit`, `sortOrder`, `cursor` | posts:read | no |
 | `get_scheduled_post` | One post with per-target status, error, live link, `contentType` and `options` (the platform options set on that target), and its automation. | `postId` | posts:read | no |
 | `get_scheduler_calendar` | Posts in a date range, 200 max. | `fromDate`, `toDate` (ISO), `platform` | posts:read | no |
@@ -69,6 +70,7 @@ Platform options go in a target's `metadata` as strings:
 - `li_document: "true"`: a LinkedIn post with 2 or more images goes out as one document (a swipeable PDF, one page per image).
 - `li_document_title`: the title shown above that LinkedIn document, plain text up to 400 characters; without it the first line of the text is used.
 - `yt_upload_now: "true"`: a YouTube video is uploaded right away as private and goes public at the scheduled time; editing or cancelling the post updates or deletes it on YouTube. Needs the YouTube account reconnected for the `youtube.force-ssl` permission.
+- `yt_thumbnail_url`: an https image URL used as the custom thumbnail of a YouTube video or Short. On a post with `yt_upload_now` whose video is already on YouTube, it can be changed up to the scheduled time.
 
 `scheduledAt` accepts ISO 8601 or `tomorrow 9am`, `friday 5pm`, `next monday`, `in 2 hours`, resolved in `timezone` (UTC if omitted).
 

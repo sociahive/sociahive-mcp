@@ -4,6 +4,12 @@ All notable changes to this repository are listed here. The format follows [Keep
 
 The MCP server itself runs on SociaHive's side and changes without a release here. This file covers the manifests, the skill and the setup docs in this repository.
 
+## [1.1.17] - 2026-12-27
+
+### Added
+
+- Tool catalog: `set_youtube_thumbnail` (a new custom thumbnail on the YouTube video or Short a post already published) and the `yt_thumbnail_url` option for posts that are not live yet.
+
 ## [1.1.16] - 2026-11-30
 
 ### Added
