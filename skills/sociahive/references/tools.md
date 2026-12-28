@@ -50,6 +50,10 @@ Tool groups: `core`, `flows-advanced`, `scheduler-advanced`, `media`, `analytics
 | `publish` | Same outcome as `publish_post_now`; prefer that one. | `postId`, `platforms` | posts:write | yes |
 | `retry_failed_post_platforms` | Send again only the platforms that failed on a failed or partially published post; platforms where it was published stay as they are. Asks for confirmation (the token two-step). | `postId` or `postName`, `platforms` | posts:write | yes |
 | `set_youtube_thumbnail` | Set a new custom thumbnail on the YouTube video or Short a post already published. Refused while YouTube is still processing the video, and for a post that is not live yet (use `yt_thumbnail_url` on the post). Up to 20 changes a day. | `postId` or `postName`, `thumbnailUrl` (https image URL) | posts:write | no |
+| `list_youtube_videos` | Videos and Shorts on a connected YouTube channel, newest first, including ones SociaHive did not post. The next page with `pageToken`. | `accountId`, `limit` (up to 50), `pageToken` | posts:read | no |
+| `update_youtube_video` | Edit a video of the channel; only the fields sent change. A video whose post is not published yet is edited through the post. Up to 30 edits a day. | `videoId` (id or link), `title`, `description`, `tags[]`, `categoryId`, `privacy`, `embeddable`, `license` | posts:write | no |
+| `list_youtube_playlists` | The channel's playlists, up to 50. | `accountId` | posts:read | no |
+| `add_to_youtube_playlist` | Add a video of the channel to a playlist by id or title; a title no playlist has creates it. Up to 50 a day. | `videoId`, `playlistId` or `playlistTitle`, `privacy` | posts:write | no |
 | `list_scheduled_posts` | Drafts, scheduled, published, failed. 20 per page unless `limit` (up to 100); the next page with `cursor`. | `status` (`draft`, `scheduled`, `published`, `failed`, `all`), `platform`, `limit`, `sortOrder`, `cursor` | posts:read | no |
 | `get_scheduled_post` | One post with per-target status, error, live link, `contentType` and `options` (the platform options set on that target), and its automation. | `postId` | posts:read | no |
 | `get_scheduler_calendar` | Posts in a date range, 200 max. | `fromDate`, `toDate` (ISO), `platform` | posts:read | no |
@@ -71,6 +75,8 @@ Platform options go in a target's `metadata` as strings:
 - `li_document_title`: the title shown above that LinkedIn document, plain text up to 400 characters; without it the first line of the text is used.
 - `yt_upload_now: "true"`: a YouTube video is uploaded right away as private and goes public at the scheduled time; editing or cancelling the post updates or deletes it on YouTube. Needs the YouTube account reconnected for the `youtube.force-ssl` permission.
 - `yt_thumbnail_url`: an https image URL used as the custom thumbnail of a YouTube video or Short. On a post with `yt_upload_now` whose video is already on YouTube, it can be changed up to the scheduled time.
+- `yt_playlist`: the title of a playlist the YouTube video is added to once it is published; a title no playlist has creates it.
+- `yt_notify_subscribers: "false"`: subscribers get no notification for the YouTube video. `yt_embeddable: "false"`: other sites cannot embed it. `yt_license: "creativeCommon"`: Creative Commons in place of the standard license.
 
 `scheduledAt` accepts ISO 8601 or `tomorrow 9am`, `friday 5pm`, `next monday`, `in 2 hours`, resolved in `timezone` (UTC if omitted).
 
