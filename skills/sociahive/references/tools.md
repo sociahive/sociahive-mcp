@@ -54,6 +54,15 @@ Tool groups: `core`, `flows-advanced`, `scheduler-advanced`, `media`, `analytics
 | `update_youtube_video` | Edit a video of the channel; only the fields sent change. A video whose post is not published yet is edited through the post. Up to 30 edits a day. | `videoId` (id or link), `title`, `description`, `tags[]`, `categoryId`, `privacy`, `embeddable`, `license` | posts:write | no |
 | `list_youtube_playlists` | The channel's playlists, up to 50. | `accountId` | posts:read | no |
 | `add_to_youtube_playlist` | Add a video of the channel to a playlist by id or title; a title no playlist has creates it. Up to 50 a day. | `videoId`, `playlistId` or `playlistTitle`, `privacy` | posts:write | no |
+| `list_youtube_comments` | Comments on the channel or one video, newest first, or the ones held for review. `own` marks the channel's own. | `videoId`, `status` (`published`, `held`), `limit` (up to 100), `pageToken` | posts:read | no |
+| `moderate_youtube_comments` | Hold, publish, reject or delete up to 50 comments. A rejected comment cannot be published again; only the channel's own can be deleted. Up to 50 calls a day. | `commentIds[]`, `action` (`hold`, `publish`, `reject`, `delete`) | posts:write | yes |
+| `set_youtube_captions` | Captions for a video from an .srt or .vtt link, up to 5 files a day per channel. Captions it already has in that language are kept unless `replace` is true. | `videoId`, `captionsUrl`, `language`, `name`, `replace` | posts:write | no |
+| `list_facebook_posts` | Posts on a connected Facebook Page, newest first, including ones SociaHive did not publish. | `accountId`, `limit` (up to 100), `pageToken` | posts:read | no |
+| `update_facebook_post` | Edit the text of a published post, or the text and title of a video or Reel. Facebook only allows it for posts made through SociaHive. Up to 50 a day. | `facebookPostId`, `text`, `title` | posts:write | no |
+| `delete_facebook_post` | Delete a published post from the Page; it cannot be undone. Up to 50 a day. | `facebookPostId` | posts:write | yes |
+| `list_facebook_comments` | Comments and replies on a post of the Page, hidden ones included. | `facebookPostId`, `limit`, `pageToken` | posts:read | no |
+| `moderate_facebook_comments` | Hide, unhide or delete up to 25 comments; up to 200 a day. | `commentIds[]`, `action` (`hide`, `unhide`, `delete`) | posts:write | yes |
+| `reply_to_facebook_comment` | A public reply under a comment, as the Page. Up to 50 a day. | `commentId`, `text` | posts:write | yes |
 | `list_scheduled_posts` | Drafts, scheduled, published, failed. 20 per page unless `limit` (up to 100); the next page with `cursor`. | `status` (`draft`, `scheduled`, `published`, `failed`, `all`), `platform`, `limit`, `sortOrder`, `cursor` | posts:read | no |
 | `get_scheduled_post` | One post with per-target status, error, live link, `contentType` and `options` (the platform options set on that target), and its automation. | `postId` | posts:read | no |
 | `get_scheduler_calendar` | Posts in a date range, 200 max. | `fromDate`, `toDate` (ISO), `platform` | posts:read | no |
@@ -77,6 +86,11 @@ Platform options go in a target's `metadata` as strings:
 - `yt_thumbnail_url`: an https image URL used as the custom thumbnail of a YouTube video or Short. On a post with `yt_upload_now` whose video is already on YouTube, it can be changed up to the scheduled time.
 - `yt_playlist`: the title of a playlist the YouTube video is added to once it is published; a title no playlist has creates it.
 - `yt_notify_subscribers: "false"`: subscribers get no notification for the YouTube video. `yt_embeddable: "false"`: other sites cannot embed it. `yt_license: "creativeCommon"`: Creative Commons in place of the standard license.
+- `yt_captions_url` with `yt_captions_language` (default `en`): an https .srt or .vtt link added as captions once the YouTube video is published.
+- `fb_cta_type` (`LEARN_MORE`, `SHOP_NOW`, `SIGN_UP`, `BOOK_TRAVEL`, `DOWNLOAD`, `CONTACT_US`) with `fb_cta_link` (https): a button on a Facebook post without photos or videos.
+- `fb_target_countries`: two-letter codes separated by commas (`US,CA`, up to 25); only people there see the Facebook post or Reel.
+
+A Facebook target takes `contentType: "reel"`: one vertical video, 3 to 90 seconds.
 
 `scheduledAt` accepts ISO 8601 or `tomorrow 9am`, `friday 5pm`, `next monday`, `in 2 hours`, resolved in `timezone` (UTC if omitted).
 
