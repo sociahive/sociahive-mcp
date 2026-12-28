@@ -4,6 +4,14 @@ All notable changes to this repository are listed here. The format follows [Keep
 
 The MCP server itself runs on SociaHive's side and changes without a release here. This file covers the manifests, the skill and the setup docs in this repository.
 
+## [1.1.19] - 2026-12-28
+
+### Added
+
+- Tool catalog: `list_youtube_comments`, `moderate_youtube_comments` and `set_youtube_captions`; `list_facebook_posts`, `update_facebook_post`, `delete_facebook_post`, `list_facebook_comments`, `moderate_facebook_comments` and `reply_to_facebook_comment`.
+- Post options: Facebook Reels (`contentType: "reel"`), `fb_cta_type`, `fb_cta_link`, `fb_target_countries`, `yt_captions_url` and `yt_captions_language`.
+- CLI reference: `youtube comments`, `youtube moderate`, `youtube captions` and the `facebook` commands (CLI 0.6.0).
+
 ## [1.1.18] - 2026-12-28
 
 ### Added

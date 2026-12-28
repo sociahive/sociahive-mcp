@@ -51,6 +51,17 @@ sociahive youtube videos [--limit <1-50>] [--page <token>]
 sociahive youtube update <video id|link> [--title "..."] [--description "..."] [--tags a,b] [--privacy public|unlisted|private]
 sociahive youtube playlists
 sociahive youtube playlist-add <video id|link> --playlist "<title>"
+sociahive youtube comments [--video <id|link>] [--held]                       # 0.6.0
+sociahive youtube moderate <comment id[,id...]> --action hold|publish|reject|delete [--yes]
+sociahive youtube captions <video id|link> --url https://... --language en [--replace]
+
+# Facebook Page (0.6.0): posts already on the Page, also ones SociaHive did not post
+sociahive facebook posts [--limit <1-100>] [--page <token>]
+sociahive facebook update <post id> --text "..."        # posts made through SociaHive
+sociahive facebook delete <post id> [--yes]
+sociahive facebook comments <post id>
+sociahive facebook moderate <comment id[,id...]> --action hide|unhide|delete [--yes]
+sociahive facebook reply <comment id> --text "..." [--yes]
 
 sociahive slots list [--accounts <id,id>]
 sociahive slots add --accounts <id,id> --weekday mon --time 09:30 [--timezone Europe/Berlin]
