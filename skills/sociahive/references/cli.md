@@ -44,6 +44,13 @@ sociahive posts duplicate <id>                # copy as a new draft
 sociahive posts clicks <id>                   # short-link clicks
 sociahive posts review-link <id> [--for "<client name>"] --yes   # Studio, Pro, Agency
 sociahive posts review-links <id>
+sociahive posts thumbnail <id> --url https://...   # 0.5.0; new thumbnail on a published YouTube video
+
+# YouTube channel (0.5.0): any video of the channel, also ones SociaHive did not post
+sociahive youtube videos [--limit <1-50>] [--page <token>]
+sociahive youtube update <video id|link> [--title "..."] [--description "..."] [--tags a,b] [--privacy public|unlisted|private]
+sociahive youtube playlists
+sociahive youtube playlist-add <video id|link> --playlist "<title>"
 
 sociahive slots list [--accounts <id,id>]
 sociahive slots add --accounts <id,id> --weekday mon --time 09:30 [--timezone Europe/Berlin]

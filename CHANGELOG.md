@@ -4,6 +4,17 @@ All notable changes to this repository are listed here. The format follows [Keep
 
 The MCP server itself runs on SociaHive's side and changes without a release here. This file covers the manifests, the skill and the setup docs in this repository.
 
+## [1.1.18] - 2026-12-28
+
+### Added
+
+- Tool catalog: `list_youtube_videos`, `update_youtube_video`, `list_youtube_playlists` and `add_to_youtube_playlist`, for the videos already on a connected YouTube channel, and the post options `yt_playlist`, `yt_notify_subscribers`, `yt_embeddable` and `yt_license`.
+- CLI reference: `youtube videos`, `youtube update`, `youtube playlists`, `youtube playlist-add` and `posts thumbnail` (CLI 0.5.0).
+
+### Changed
+
+- A video's cover image is also sent to Facebook video posts.
+
 ## [1.1.17] - 2026-12-27
 
 ### Added

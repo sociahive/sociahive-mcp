@@ -43,6 +43,7 @@ Full tool list: [references/tools.md](references/tools.md). CLI commands and fla
 | Comment automation tied to a new post | `schedule_post` with `attach_automation`; `arm_post_automation` to make it go live with the post; `detach_post_automation` to take it off the post |
 | A post failed on some platforms | `get_scheduled_post` (status and error per platform), then `retry_failed_post_platforms` after the user agrees; platforms where it went out are left as they are |
 | New thumbnail on a published YouTube video or Short | `set_youtube_thumbnail` with an https image URL; before the post is live, the `yt_thumbnail_url` option on the post |
+| Videos already on a YouTube channel, also ones SociaHive did not post | `list_youtube_videos`, then `update_youtube_video` (title, description, tags, privacy) or `add_to_youtube_playlist`; tell the user before making a video public |
 | Automation from a description | `generate_flow`, then `activate_flow` after the user agrees |
 | Reply to YouTube comments (on a keyword or every comment) | `create_youtube_comment_flow`, then `activate_flow` after the user agrees |
 | Find or edit an existing automation | `list_flows` (`mode: "search"` finds one by name), `get_flow`, `update_node` |
